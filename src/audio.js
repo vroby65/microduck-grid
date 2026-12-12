@@ -1,22 +1,10 @@
-// Original, synthesized soundtrack. Nothing is downloaded or played before opt-in.
-const STEP=60/112/4;
-const bassRoots=[40,40,36,36,43,43,38,38];
-const lead=[
-  [0,64,3],[3,67,2],[6,71,2],[10,74,3],[14,71,2],
-  [0,76,3],[4,74,2],[7,71,2],[10,67,3],[14,69,2],
-  [0,67,3],[3,72,2],[6,76,3],[11,79,2],[14,76,2],
-  [0,74,3],[4,72,2],[8,67,3],[12,64,3],
-  [0,67,3],[4,71,3],[7,74,2],[11,79,3],[14,74,2],
-  [0,71,3],[4,74,2],[8,76,3],[12,74,3],
-  [0,69,3],[3,74,2],[6,78,3],[10,76,3],[14,74,2],
-  [0,69,3],[4,66,2],[8,69,2],[11,71,2],[14,74,2]
-];
-const lines=[5,5,5,4,5,4,5,5];
-const melody=lines.map((count,i)=>lead.slice(lines.slice(0,i).reduce((a,b)=>a+b,0),lines.slice(0,i+1).reduce((a,b)=>a+b,0)));
+import soundtrack from './curious-theme.mp3';
+
+// The CC0 recording is bundled; no request is needed to play it.
 const hz=midi=>440*2**((midi-69)/12);
 
 export function createGameAudio(){
-  let ctx, master, effects, backing, clock, nextBeat=0, step=0;
+  let ctx, master, effects, backing, source, buffer, decoding, startedAt=0, offset=0;
   let unlocked=false, playing=false;
 
   function voice(bus,when,freq,{duration=.12,level=.05,type='sine',end=freq,attack=.008}={}){
@@ -33,36 +21,37 @@ export function createGameAudio(){
     oscillator.stop(when+duration+.01);
   }
 
-  function tick(){
-    if(!backing||ctx.state!=='running')return;
-    if(nextBeat<ctx.currentTime-.05)nextBeat=ctx.currentTime+.02;
-    while(nextBeat<ctx.currentTime+.15){
-      const bar=Math.floor(step/16), beat=step%16, root=bassRoots[bar], t=nextBeat;
-      if([0,3,6,8,11,14].includes(beat))voice(backing,t,hz(root+([6,14].includes(beat)?12:0)),{duration:.16,type:'triangle',level:.105});
-      if(beat%4===0)voice(backing,t,105,{duration:.14,end:38,level:.12,attack:.004});
-      if(beat%4===2)voice(backing,t,1540,{duration:.035,end:420,type:'square',level:.014,attack:.003});
-      for(const [at,note,length] of melody[bar])if(at===beat)voice(backing,t,hz(note),{duration:length*STEP,type:'triangle',level:.055,attack:.016});
-      step=(step+1)%128;
-      nextBeat+=STEP;
-    }
-  }
-
   function stopMusic(){
-    clearInterval(clock);
-    clock=undefined;
-    backing?.disconnect();
-    backing=undefined;
+    if(!source)return;
+    offset=(offset+Math.max(0,ctx.currentTime-startedAt))%buffer.duration;
+    source.stop();
+    source.disconnect();
+    backing.disconnect();
+    source=backing=undefined;
   }
 
   function sync(){
     if(!playing||!unlocked){stopMusic();return}
-    if(backing)return;
+    if(source)return;
+    if(!buffer){
+      if(!decoding){
+        const bytes=Uint8Array.from(atob(soundtrack),c=>c.charCodeAt(0));
+        decoding=ctx.decodeAudioData(bytes.buffer).then(audio=>{
+          buffer=audio;
+          sync();
+        }).catch(error=>console.warn('Music could not be decoded; sound effects remain enabled.',error));
+      }
+      return;
+    }
     backing=ctx.createGain();
-    backing.gain.value=.60;
+    backing.gain.value=.40;
     backing.connect(master);
-    nextBeat=ctx.currentTime+.03;
-    tick();
-    clock=setInterval(tick,45);
+    source=ctx.createBufferSource();
+    source.buffer=buffer;
+    source.loop=true;
+    source.connect(backing);
+    startedAt=ctx.currentTime;
+    source.start(startedAt,offset);
   }
 
   async function enable(){
@@ -91,7 +80,7 @@ export function createGameAudio(){
   }
 
   function setPlaying(value,restart=false){
-    if(restart){stopMusic();step=0}
+    if(restart){stopMusic();offset=0}
     playing=value;
     sync();
   }

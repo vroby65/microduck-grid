@@ -17,7 +17,7 @@ The game is a single HTML file with Three.js, sound effects, and a 3D model adap
 
 The 2D prototype is kept in [the archive](archivio-2d/index.html) in its original Italian.
 
-Press **♪** to enable the original synth soundtrack and arcade sound effects. Audio starts muted; music pauses with the game.
+Press **♪** to enable the chiptune soundtrack and arcade sound effects. Audio starts muted; music pauses with the game. The background loop is [8-Bit Curious Theme](https://opengameart.org/content/8-bit-curious-theme) by emanresU, released under CC0 (see [music credits](MUSIC-LICENSE.md)).
 
 ## Build from source
 
