@@ -21,7 +21,7 @@ Recupera gli **8 cristalli ciano** e attraversa il **portale arancio** prima del
 
 Su touch compaiono i pulsanti direzionali, Salto e Scatto. La minimappa mostra la posizione del robot, i cristalli, i droni e il portale. Il record viene salvato nel browser quando la memorizzazione locale è disponibile.
 
-Premi **♪** per attivare la colonna sonora synth originale e gli effetti arcade. L’audio parte disattivato; la musica si ferma quando metti in pausa.
+Premi **♪** per attivare la musica chiptune e gli effetti arcade. L’audio parte disattivato; la musica si ferma quando metti in pausa. Il loop di sottofondo è [8-Bit Curious Theme](https://opengameart.org/content/8-bit-curious-theme) di emanresU, pubblicato in CC0 (vedi [crediti musicali](MUSIC-LICENSE.md)).
 
 ## Sorgenti e compilazione facoltativa
 
