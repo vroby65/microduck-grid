@@ -161,13 +161,13 @@ function move(entity,dx,dz,r=.43,y=0){const n=Math.max(1,Math.ceil(Math.hypot(dx
 const cameraTarget=new THREE.Vector3(0,1.3,3),desiredCamera=new THREE.Vector3(),forward=new THREE.Vector3(),right=new THREE.Vector3();
 function setCamera(snap=false,dt=.016){const intro=state==='welcome',r=intro?(width<600?8.3:9.3):distance;const orbit=intro?(yaw+Math.sin(timer*.09)*.15):yaw;const target=new THREE.Vector3(player.x,1.35+player.y*.3,player.z);cameraTarget.lerp(target,snap?1:1-Math.exp(-dt*7));desiredCamera.set(cameraTarget.x+Math.sin(orbit)*Math.cos(pitch)*r,cameraTarget.y+Math.sin(pitch)*r,cameraTarget.z+Math.cos(orbit)*Math.cos(pitch)*r);camera.position.lerp(desiredCamera,snap?1:1-Math.exp(-dt*8));camera.lookAt(cameraTarget);if(intro){camera.setViewOffset(width,height,-width*(width<600?.14:.19),0,width,height)}else if(camera.view?.enabled)camera.clearViewOffset();}
 function update(dt){if(state!=='paused'){timer+=dt;if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').style.opacity=0}}if(state==='paused')return;
- let walking=false,dashing=false;
+ let walking=false,dashing=false,rollDistance=0;
  if(state==='playing'){
   elapsed+=dt;if(elapsed>=limit){finish(false);return}cooldown=Math.max(0,cooldown-dt);invulnerable=Math.max(0,invulnerable-dt);
   let sx=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),sz=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
   const len=Math.hypot(sx,sz);let dx=0,dz=0;if(len){sx/=len;sz/=len;dx=Math.cos(yaw)*sx-Math.sin(yaw)*sz;dz=-Math.sin(yaw)*sx-Math.cos(yaw)*sz;if(dashTime<=0){player.dx=dx;player.dz=dz}}
   dashing=dashTime>0;if(dashing){dx=player.dx;dz=player.dz;dashTime=Math.max(0,dashTime-dt);const t=trailPool[trailIndex++%trailPool.length];t.m.position.set(player.x,.04,player.z);t.life=.36;t.m.visible=true}
-  if(len||dashing){const oldX=player.x,oldZ=player.z;move(player,dx*(dashing?24:6.7)*dt,dz*(dashing?24:6.7)*dt,.43,player.y);const travel=Math.hypot(player.x-oldX,player.z-oldZ);walking=!dashing&&travel>1e-5;if(walking&&player.vy===0)player.walk=(player.walk+travel*1.72)%TAU;const a=Math.atan2(dx,dz);player.angle+=Math.atan2(Math.sin(a-player.angle),Math.cos(a-player.angle))*(1-Math.exp(-dt*15))}
+  if(len||dashing){const oldX=player.x,oldZ=player.z;move(player,dx*(dashing?24:6.7)*dt,dz*(dashing?24:6.7)*dt,.43,player.y);rollDistance=Math.hypot(player.x-oldX,player.z-oldZ);walking=!dashing&&rollDistance>1e-5;if(walking&&player.vy===0)player.walk=(player.walk+rollDistance*1.28)%TAU;const a=Math.atan2(dx,dz);player.angle+=Math.atan2(Math.sin(a-player.angle),Math.cos(a-player.angle))*(1-Math.exp(-dt*15))}
   if(player.y>0||player.vy>0){const oldY=player.y;player.vy-=24*dt;player.y+=player.vy*dt;const under=obstacles.find(o=>Math.abs(player.x-o.x)<o.w/2+.35&&Math.abs(player.z-o.z)<o.d/2+.35);if(under&&player.vy<0&&oldY>=under.h&&player.y<under.h){player.y=under.h;player.vy=0}else if(player.y<0){player.y=0;player.vy=0}}
   // Walk off an elevated obstacle instead of remaining suspended in the air.
   if(player.y>0&&player.vy===0&&!obstacles.some(o=>Math.abs(player.x-o.x)<o.w/2+.35&&Math.abs(player.z-o.z)<o.d/2+.35))player.vy=-.1;
@@ -176,7 +176,7 @@ function update(dt){if(state!=='paused'){timer+=dt;if(toastTimer>0){toastTimer-=
   if(collected===8&&Math.hypot(player.x-portal.x,player.z-portal.z)<1.8){finish(true);return}updateHUD();
  }
  robot.position.set(player.x,player.y,player.z);robot.rotation.y=player.angle;
- microduck.animate({time:timer,phase:player.walk,walking,airborne:Math.abs(player.vy)>.01,dashing,dt});
+ microduck.animate({time:timer,phase:player.walk,walking,airborne:Math.abs(player.vy)>.01,dashing,dt,rollDistance});
  robot.visible=!(invulnerable>0&&Math.floor(timer*14)%2===0);robotHalo.position.set(player.x,.035,player.z);robotHalo.material.opacity=.27/(1+player.y);keyLight.position.set(player.x+2,player.y+4,player.z+4);playerLight.position.set(player.x,player.y+.25,player.z+1.4);
  crystals.forEach(c=>{if(c.taken)return;c.gem.rotation.y=timer*.7+c.id;c.gem.position.y=1.65+Math.sin(timer*2+c.id)*.18;c.orbit.rotation.z=timer*.5;c.orbit.rotation.x=.7+Math.sin(timer+c.id)*.25;c.glow.material.opacity=.45+Math.sin(timer*2+c.id)*.1});
  drones.forEach(d=>{d.g.position.set(d.x,1.3+Math.sin(timer*3+d.id)*.15,d.z);d.g.rotation.y=Math.atan2(player.x-d.x,player.z-d.z);d.g.rotation.z=d.stun>0?Math.sin(timer*20)*.15:0;d.halo.rotation.z=timer*2;d.glow.position.set(d.x,.035,d.z);d.glow.material.opacity=d.stun>0?.06:.35});
