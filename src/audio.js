@@ -1,6 +1,6 @@
-import soundtrack from './curious-theme.mp3';
+import soundtrack from './penguin-planet.mp3';
 
-// The CC0 recording is bundled; no request is needed to play it.
+// The Green OpenMusic recording is bundled; no request is needed to play it.
 const hz=midi=>440*2**((midi-69)/12);
 
 export function createGameAudio(){
