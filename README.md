@@ -1,35 +1,31 @@
-# Microduck — Into the Grid · Three.js 3D
+# Microduck: Into the Grid
 
-[Gioca online](https://vroby65.github.io/microduck-grid/) (edizione inglese) · [Branch in inglese](https://github.com/vroby65/microduck-grid/tree/main)
+[**Play on GitHub Pages**](https://vroby65.github.io/microduck-grid/) · [Italian edition](https://github.com/vroby65/microduck-grid/tree/italiano)
 
-Apri **index.html** con un doppio clic in Chrome, Edge, Firefox o Safari. Il file contiene Three.js r187 e tutto il gioco: **non servono server, installazioni o Internet**. Puoi copiarlo da solo su un altro computer. Il browser deve supportare WebGL 2 e avere l'accelerazione grafica attiva.
+Collect **8 cyan crystals** and reach the **orange portal** before the 120-second lockdown. You have three shields. Jump over barriers and dash through magenta drones to disable them temporarily.
 
-Questa edizione usa una vera scena tridimensionale: geometrie, telecamera prospettica, modello CAD ufficiale di Microduck di Pollen Robotics con 15 articolazioni, ombre, illuminazione, materiali metallici e bloom. Puoi ruotare intorno a Microduck e avvicinare la visuale. La precedente versione 2D è conservata in `archivio-2d`.
+The game is a single HTML file with Three.js, sound effects, and a 3D model adapted from Pollen Robotics' official Microduck CAD. The page also works offline: open `index.html` in a browser with WebGL 2 and hardware acceleration. On phones, use the on-screen movement, jump and dash controls.
 
-Recupera gli **8 cristalli ciano** e attraversa il **portale arancio** prima del lockdown, entro **120 secondi**. Hai **3 scudi**. I droni magenta inseguono il robot quando si avvicina. Puoi saltare le barriere o aggirarle; lo scatto disattiva temporaneamente i droni che tocchi.
+| Input | Action |
+| --- | --- |
+| WASD or arrows | Move relative to the camera |
+| Drag / mouse wheel | Orbit / zoom the camera |
+| C | Switch between the close and wide views |
+| Space / Shift | Jump / dash |
+| P or Esc | Pause or resume |
+| Enter | Start or retry |
 
-- **WASD / frecce**: muovi Microduck rispetto alla telecamera.
-- **Trascina sulla scena con il mouse o il dito**: ruota la telecamera, anche nella schermata iniziale.
-- **Rotella**: avvicina o allontana la telecamera.
-- **C / pulsante ◉**: alterna visuale ravvicinata e panoramica.
-- **Spazio**: salta. Puoi anche salire sopra le barriere.
-- **Shift**: scatto nella direzione di movimento; ricarica in 2,2 secondi.
-- **P / Esc**: pausa o ripresa. Cambiando finestra, il gioco va in pausa.
-- **Invio**: inizia o riprova.
-- **♪**: effetti sonori.
-- **⛶**: schermo intero.
+The 2D prototype is kept in [the archive](archivio-2d/index.html) in its original Italian.
 
-Su touch compaiono i pulsanti direzionali, Salto e Scatto. La minimappa mostra la posizione del robot, i cristalli, i droni e il portale. Il record viene salvato nel browser quando la memorizzazione locale è disponibile.
-
-## Sorgenti e compilazione facoltativa
-
-Per giocare basta `index.html`. Per modificare il gioco, i sorgenti sono in `src/game.js` e `src/template.html`. Con Node.js installato:
+## Build from source
 
 ```sh
-npm install
+npm ci
 npm run build
 ```
 
-La compilazione incorpora Three.js e il gioco in un unico HTML, senza import di moduli da file locali o CDN a runtime. Le licenze del motore sono incluse nel file HTML e in `THREE-LICENSE.txt`.
+Edit `src/template.html` for the interface or `src/game.js` for gameplay. The build regenerates the standalone `index.html` without any runtime CDN dependency.
 
-Il modello proviene da [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) ed è una conversione delle mesh ufficiali. Provenienza, modifiche e licenze sono in **MODEL-SOURCE.md** e **MODEL-LICENSE.md**.
+## Model and credits
+
+The 3D meshes are by [Pollen Robotics](https://github.com/pollen-robotics/microduck_rl). They were converted, simplified, reoriented and animated for the game. The original and adapted meshes are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [source and conversion details](MODEL-SOURCE.md), [model attribution and licensing](MODEL-LICENSE.md), and the bundled Three.js and fflate notices.
