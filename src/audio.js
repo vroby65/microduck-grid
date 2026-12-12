@@ -58,7 +58,7 @@ export function createGameAudio(){
     if(!playing||!unlocked){stopMusic();return}
     if(backing)return;
     backing=ctx.createGain();
-    backing.gain.value=.45;
+    backing.gain.value=.60;
     backing.connect(master);
     nextBeat=ctx.currentTime+.03;
     tick();
@@ -78,7 +78,7 @@ export function createGameAudio(){
       await ctx.resume();
       if(ctx.state!=='running')return false;
       unlocked=true;
-      master.gain.setValueAtTime(.7,ctx.currentTime);
+      master.gain.setValueAtTime(1.05,ctx.currentTime);
       sync();
       return true;
     }catch{return false}
