@@ -4,6 +4,8 @@
 
 Collect **8 cyan crystals** and reach the **orange portal** before the 120-second lockdown. You have three shields. Jump over barriers and dash through magenta drones to disable them temporarily.
 
+Play through four distinct arenas. Time runs shorter and drones get faster as you advance. After the fourth arena, the circuit starts over at a higher difficulty. A loss lets you retry the same stage.
+
 The game is a single HTML file with Three.js, sound effects, and a 3D model adapted from Pollen Robotics' official Microduck CAD. The page also works offline: open `index.html` in a browser with WebGL 2 and hardware acceleration. On phones, use the on-screen movement, jump and dash controls.
 
 | Input | Action |
@@ -17,7 +19,7 @@ The game is a single HTML file with Three.js, sound effects, and a 3D model adap
 
 The 2D prototype is kept in [the archive](archivio-2d/index.html) in its original Italian.
 
-Press **♪** to enable the chiptune soundtrack and arcade sound effects. Audio starts muted; music pauses with the game. The background loop is [Penguin Planet (Authentic Edit)](MUSIC-LICENSE.md) by Void Main, released under the Green OpenMusic License v1.1.
+The soundtrack starts when you start the game. Use **♪** to mute it and the sound effects. Music pauses with the game and continues uninterrupted between completed levels. The background loop is [Penguin Planet (Authentic Edit)](MUSIC-LICENSE.md) by Void Main, released under the Green OpenMusic License v1.1.
 
 ## Build from source
 
