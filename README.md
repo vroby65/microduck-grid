@@ -21,6 +21,8 @@ Recupera gli **8 cristalli ciano** e attraversa il **portale arancio** prima del
 
 Su touch compaiono i pulsanti direzionali, Salto e Scatto. La minimappa mostra la posizione del robot, i cristalli, i droni e il portale. Il record viene salvato nel browser quando la memorizzazione locale è disponibile.
 
+Premi **♪** per attivare la colonna sonora synth originale e gli effetti arcade. L’audio parte disattivato; la musica si ferma quando metti in pausa.
+
 ## Sorgenti e compilazione facoltativa
 
 Per giocare basta `index.html`. Per modificare il gioco, i sorgenti sono in `src/game.js` e `src/template.html`. Con Node.js installato:
