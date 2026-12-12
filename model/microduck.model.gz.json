@@ -1,0 +1,265 @@
+{
+  "source": "https://github.com/pollen-robotics/microduck_rl",
+  "commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+  "license": "CC-BY-NC-SA-4.0",
+  "copyright": "Pollen Robotics",
+  "conversion": {
+    "description": "Official STL meshes converted to indexed, conservatively simplified geometry; positions quantized to 16 bits, crease normals encoded to 8 bits. Original MJCF joint frames, STAND pose, materials and proportions retained.",
+    "maxSimplifierRelativeError": 0.0015,
+    "originalTriangles": 515228,
+    "triangles": 142894
+  },
+  "meshes": [
+    {
+      "name": "left_shell",
+      "originalTriangles": 20970,
+      "triangles": 5000,
+      "maxRelativeError": 0.0005590905784629285
+    },
+    {
+      "name": "bottom_head_shell",
+      "originalTriangles": 13768,
+      "triangles": 5000,
+      "maxRelativeError": 0.0011177202686667442
+    },
+    {
+      "name": "leg_left",
+      "originalTriangles": 20970,
+      "triangles": 3792,
+      "maxRelativeError": 0.0014913622289896011
+    },
+    {
+      "name": "right_shell",
+      "originalTriangles": 20968,
+      "triangles": 5000,
+      "maxRelativeError": 0.0005318205803632736
+    },
+    {
+      "name": "th_6p_l5_8_w5_8_p2_00_ls4_5_tl",
+      "originalTriangles": 3040,
+      "triangles": 3000,
+      "maxRelativeError": 0
+    },
+    {
+      "name": "upper_leg_rigidity_plate_right",
+      "originalTriangles": 13488,
+      "triangles": 3000,
+      "maxRelativeError": 0.0003684477705974132
+    },
+    {
+      "name": "sole_left__insert_molding",
+      "originalTriangles": 20970,
+      "triangles": 3170,
+      "maxRelativeError": 0.0014972174540162086
+    },
+    {
+      "name": "power_support",
+      "originalTriangles": 20968,
+      "triangles": 3694,
+      "maxRelativeError": 0.0014955855440348387
+    },
+    {
+      "name": "trunk_base",
+      "originalTriangles": 8600,
+      "triangles": 3000,
+      "maxRelativeError": 0.00019185914425179362
+    },
+    {
+      "name": "xl330_mg",
+      "originalTriangles": 4126,
+      "triangles": 1800,
+      "maxRelativeError": 0.0003661752853076905
+    },
+    {
+      "name": "yaw_roll_motion",
+      "originalTriangles": 7874,
+      "triangles": 3000,
+      "maxRelativeError": 0.0007322899764403701
+    },
+    {
+      "name": "ankle_left",
+      "originalTriangles": 6912,
+      "triangles": 3000,
+      "maxRelativeError": 0.0004047193215228617
+    },
+    {
+      "name": "cable_guide",
+      "originalTriangles": 7874,
+      "triangles": 3000,
+      "maxRelativeError": 0.00014136241225060076
+    },
+    {
+      "name": "jaw_soft",
+      "originalTriangles": 6738,
+      "triangles": 3000,
+      "maxRelativeError": 0.00005908862658543512
+    },
+    {
+      "name": "np_f550_f570_3200mah",
+      "originalTriangles": 20970,
+      "triangles": 3000,
+      "maxRelativeError": 0.0002470070612616837
+    },
+    {
+      "name": "soft_mouth_top",
+      "originalTriangles": 10014,
+      "triangles": 3000,
+      "maxRelativeError": 0.00008895555220078677
+    },
+    {
+      "name": "bearing_f6700",
+      "originalTriangles": 2016,
+      "triangles": 2016,
+      "maxRelativeError": 0
+    },
+    {
+      "name": "yaw2roll",
+      "originalTriangles": 20970,
+      "triangles": 3100,
+      "maxRelativeError": 0.0014980388805270195
+    },
+    {
+      "name": "jaw",
+      "originalTriangles": 15080,
+      "triangles": 5000,
+      "maxRelativeError": 0.00025074969744309783
+    },
+    {
+      "name": "face_part",
+      "originalTriangles": 20968,
+      "triangles": 5000,
+      "maxRelativeError": 0.0006089855451136827
+    },
+    {
+      "name": "foot_left",
+      "originalTriangles": 20968,
+      "triangles": 5000,
+      "maxRelativeError": 0.0003731917531695217
+    },
+    {
+      "name": "prt0001",
+      "originalTriangles": 20970,
+      "triangles": 9020,
+      "maxRelativeError": 0.0014992095530033112
+    },
+    {
+      "name": "sole_right__insert_molding",
+      "originalTriangles": 20970,
+      "triangles": 3206,
+      "maxRelativeError": 0.0014993203803896904
+    },
+    {
+      "name": "shaft_sleeve",
+      "originalTriangles": 4032,
+      "triangles": 3000,
+      "maxRelativeError": 0.00013957709597889334
+    },
+    {
+      "name": "flash_lens",
+      "originalTriangles": 2592,
+      "triangles": 2592,
+      "maxRelativeError": 0
+    },
+    {
+      "name": "xl330_pg",
+      "originalTriangles": 4126,
+      "triangles": 1800,
+      "maxRelativeError": 0.00035880939685739577
+    },
+    {
+      "name": "upper_leg_left",
+      "originalTriangles": 11900,
+      "triangles": 3000,
+      "maxRelativeError": 0.0007909463602118194
+    },
+    {
+      "name": "22x16x4_bearing__configuration__22x16x4_sealed",
+      "originalTriangles": 2880,
+      "triangles": 2880,
+      "maxRelativeError": 0
+    },
+    {
+      "name": "neck_pitch",
+      "originalTriangles": 20970,
+      "triangles": 4502,
+      "maxRelativeError": 0.0014966987073421478
+    },
+    {
+      "name": "top_head_shell",
+      "originalTriangles": 20970,
+      "triangles": 5000,
+      "maxRelativeError": 0.0008267099037766457
+    },
+    {
+      "name": "neck",
+      "originalTriangles": 4356,
+      "triangles": 3000,
+      "maxRelativeError": 0.00010788918734760955
+    },
+    {
+      "name": "upper_leg_rigidity_plate_left",
+      "originalTriangles": 13156,
+      "triangles": 3000,
+      "maxRelativeError": 0.0003524156054481864
+    },
+    {
+      "name": "upper_leg_right",
+      "originalTriangles": 12232,
+      "triangles": 3000,
+      "maxRelativeError": 0.0008518748800270259
+    },
+    {
+      "name": "foot_right",
+      "originalTriangles": 20968,
+      "triangles": 5000,
+      "maxRelativeError": 0.00039544800529256463
+    },
+    {
+      "name": "yaw_bearing_surface",
+      "originalTriangles": 4532,
+      "triangles": 3000,
+      "maxRelativeError": 0.00012332768528722227
+    },
+    {
+      "name": "eye",
+      "originalTriangles": 13136,
+      "triangles": 5000,
+      "maxRelativeError": 0.00018791350885294378
+    },
+    {
+      "name": "ankle_right",
+      "originalTriangles": 7246,
+      "triangles": 3000,
+      "maxRelativeError": 0.0004465037491172552
+    },
+    {
+      "name": "leg_right",
+      "originalTriangles": 20970,
+      "triangles": 3886,
+      "maxRelativeError": 0.0014633283717557788
+    },
+    {
+      "name": "hip_l",
+      "originalTriangles": 20970,
+      "triangles": 4436,
+      "maxRelativeError": 0.0014953195350244641
+    }
+  ],
+  "joints": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "mouth",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ]
+}
