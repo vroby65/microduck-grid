@@ -8,6 +8,8 @@ Questa edizione usa una vera scena tridimensionale: geometrie, telecamera prospe
 
 Recupera gli **8 cristalli ciano** e attraversa il **portale arancio** prima del lockdown, entro **120 secondi**. Hai **3 scudi**. I droni magenta inseguono il robot quando si avvicina. Puoi saltare le barriere o aggirarle; lo scatto disattiva temporaneamente i droni che tocchi.
 
+Ci sono quattro arene diverse. Man mano che avanzi, il tempo diminuisce e i droni diventano più veloci. Superata la quarta arena, riparti dalla prima a un livello di difficoltà più alto. Se perdi, riprovi lo stesso livello.
+
 - **WASD / frecce**: muovi Microduck rispetto alla telecamera.
 - **Trascina sulla scena con il mouse o il dito**: ruota la telecamera, anche nella schermata iniziale.
 - **Rotella**: avvicina o allontana la telecamera.
@@ -21,7 +23,7 @@ Recupera gli **8 cristalli ciano** e attraversa il **portale arancio** prima del
 
 Su touch compaiono i pulsanti direzionali, Salto e Scatto. La minimappa mostra la posizione del robot, i cristalli, i droni e il portale. Il record viene salvato nel browser quando la memorizzazione locale è disponibile.
 
-Premi **♪** per attivare la musica chiptune e gli effetti arcade. L’audio parte disattivato; la musica si ferma quando metti in pausa. Il loop di sottofondo è [Penguin Planet (Authentic Edit)](MUSIC-LICENSE.md) di Void Main, pubblicato con licenza Green OpenMusic v1.1.
+La musica parte all’avvio della partita. Usa **♪** per spegnere musica ed effetti. La musica si ferma in pausa, ma prosegue senza interruzioni tra i livelli superati. Il loop di sottofondo è [Penguin Planet (Authentic Edit)](MUSIC-LICENSE.md) di Void Main, pubblicato con licenza Green OpenMusic v1.1.
 
 ## Sorgenti e compilazione facoltativa
 
