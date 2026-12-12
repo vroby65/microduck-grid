@@ -35,30 +35,68 @@ export function createMicroduck(){
  }
  buildBody(data.rig,coordinates);robot.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(coordinates),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=2.85/size.y;
+ const wheels=[],wheelCenter=new THREE.Vector3(),wheelAxis=new THREE.Vector3();
+ const chassis=new THREE.MeshStandardMaterial({color:0xf47728,emissive:0x381100,metalness:.48,roughness:.36});
+ const tire=new THREE.MeshStandardMaterial({color:0x182634,roughness:.82});
+ const hub=new THREE.MeshStandardMaterial({color:0x66ffe0,emissive:0x138474,metalness:.25,roughness:.35});
+ function part(parent,geometry,material,x,y,z){
+  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh;
+ }
+ for(const sole of soles){
+  // Align each skate to the sole in the home pose, then let its ankle drive it.
+  const box=new THREE.Box3().setFromObject(sole),mid=box.getCenter(new THREE.Vector3()),foot=box.getSize(new THREE.Vector3()),skate=new THREE.Group();
+  skate.name='Inline skate';
+  skate.position.set(mid.x,box.min.y,mid.z);
+  skate.applyMatrix4(sole.matrixWorld.clone().invert());sole.add(skate);
+  part(skate,new THREE.BoxGeometry(foot.x*.97,.010,foot.z*1.16),chassis,0,-.003,0);
+  part(skate,new THREE.BoxGeometry(foot.x*.38,.022,foot.z*1.08),chassis,0,-.012,0);
+  const radius=foot.z*.166,width=foot.x*.55;
+  const tireGeometry=new THREE.CylinderGeometry(radius,radius,width,16).rotateZ(Math.PI/2);
+  const hubGeometry=new THREE.CylinderGeometry(radius*.57,radius*.57,width*1.10,12).rotateZ(Math.PI/2);
+  const spokeGeometry=new THREE.BoxGeometry(width*1.14,radius*.20,radius*1.16);
+  for(const z of [-foot.z*.38,0,foot.z*.38]){
+   const wheel=new THREE.Group();wheel.name='Skate wheel';wheel.position.set(0,-.028,z);skate.add(wheel);
+   part(wheel,tireGeometry,tire,0,0,0);
+   part(wheel,hubGeometry,hub,0,0,0);
+   part(wheel,spokeGeometry,chassis,0,0,0);
+   wheels.push({wheel,radius,width});
+  }
+ }
  fit.scale.setScalar(scale);fit.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);const restY=fit.position.y;
- const feetBounds=new THREE.Box3(),partBounds=new THREE.Box3();
  function angle(name,delta=0){const j=joints.get(name);if(j)j.pivot.quaternion.setFromAxisAngle(j.axis,THREE.MathUtils.clamp(j.home+delta,j.range[0],j.range[1]));}
  let gaitWeight=0;
- function animate({time,phase,walking,airborne,dashing,dt}){
-  // Stretch one half of the cycle: a short, stiff step answers a longer one.
-  gaitWeight+=((walking&&!airborne&&!dashing?1:0)-gaitWeight)*(1-Math.exp(-dt*20));
+ function animate({time,phase,walking,airborne,dashing,dt,rollDistance}){
+  // Glide on one skate while the other makes a short push.
+  gaitWeight+=((walking&&!airborne&&!dashing?1:0)-gaitWeight)*(1-Math.exp(-dt*12));
   const weight=airborne||dashing?0:gaitWeight;
-  const beat=phase+.32*Math.sin(phase),shift=Math.sin(beat+.35);
-  fit.position.x=-center.x*scale+weight*.16*shift;
-  fit.rotation.set(weight*(.035-.055*Math.cos(beat)),weight*.045*shift,weight*-.23*shift);
+  const beat=phase+.24*Math.sin(phase),shift=Math.sin(beat+.35);
+  fit.position.x=-center.x*scale+weight*.11*shift;
+  fit.rotation.set(dashing?.14:weight*(.085-.025*Math.cos(beat)),weight*.035*shift,weight*-.14*shift);
   for(const side of ['left','right']){
    const left=side==='left',sign=left?1:-1,step=Math.sin(beat+(left?0:Math.PI));
-   const swing=weight*step*(left?.36:.23),bend=weight*Math.max(0,-step)*(left?.57:.27);
-   const hip=airborne?-sign*.16:-sign*swing,knee=airborne?sign*.42:sign*bend;
-   angle(side+'_hip_pitch',hip);angle(side+'_knee',knee);angle(side+'_ankle',-hip-knee*.8);angle(side+'_hip_roll',weight*.06*shift);
+   const push=weight*Math.pow(Math.max(0,step),2);
+   const hip=airborne?-sign*.16:sign*(.09*weight-.23*push),knee=airborne?sign*.42:sign*(dashing?.20:.13*weight+.22*push);
+   angle(side+'_hip_pitch',hip);angle(side+'_knee',knee);angle(side+'_ankle',-hip-knee*.86);
+   angle(side+'_hip_yaw',sign*(.09*weight+.14*push));angle(side+'_hip_roll',sign*.09*push);
+  }
+  if(!airborne&&rollDistance>0){
+   for(const {wheel,radius} of wheels)wheel.rotation.x=(wheel.rotation.x+rollDistance/(radius*scale))%(2*Math.PI);
   }
   angle('neck_pitch',Math.sin(time*1.7)*.025+weight*.05*Math.cos(beat));
   angle('head_pitch',Math.sin(time*1.7)*.025+weight*.035*Math.sin(2*beat));
   angle('head_yaw',THREE.MathUtils.lerp(Math.sin(time*.7)*.11,.07*shift,weight));
   angle('head_roll',Math.sin(time*1.2)*.025+weight*.06*shift);
   angle('mouth',THREE.MathUtils.lerp(Math.max(0,Math.sin(time*.9)-.65)*.45,.025,weight));
-  fit.position.y=restY;robot.updateMatrixWorld(true);feetBounds.makeEmpty();for(const sole of soles){partBounds.copy(sole.geometry.boundingBox).applyMatrix4(sole.matrixWorld);feetBounds.union(partBounds)}
-  if(!feetBounds.isEmpty())fit.position.y+=robot.position.y-feetBounds.min.y;
+  fit.position.y=restY;robot.updateMatrixWorld(true);
+  let wheelBottom=Infinity;
+  for(const {wheel,radius,width} of wheels){
+   wheelCenter.setFromMatrixPosition(wheel.matrixWorld);
+   wheelAxis.setFromMatrixColumn(wheel.matrixWorld,0).normalize();
+   const y=Math.abs(wheelAxis.y);
+   // Cylinder support along world Y, independent of how far the wheel has spun.
+   wheelBottom=Math.min(wheelBottom,wheelCenter.y-scale*(y*width/2+radius*Math.sqrt(Math.max(0,1-y*y))));
+  }
+  if(Number.isFinite(wheelBottom))fit.position.y+=robot.position.y-wheelBottom;
  }
  robot.userData.model={source:data.source,commit:data.commit,license:data.license,meshes:meshCount,uniqueMeshes:geometries.size,joints:joints.size,triangles:triangleCount,originalHeightMeters:size.y};
  return{robot,animate,info:robot.userData.model};
