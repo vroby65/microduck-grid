@@ -38,13 +38,25 @@ export function createMicroduck(){
  fit.scale.setScalar(scale);fit.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);const restY=fit.position.y;
  const feetBounds=new THREE.Box3(),partBounds=new THREE.Box3();
  function angle(name,delta=0){const j=joints.get(name);if(j)j.pivot.quaternion.setFromAxisAngle(j.axis,THREE.MathUtils.clamp(j.home+delta,j.range[0],j.range[1]));}
- function animate({time,phase,walking,airborne}){
+ let gaitWeight=0;
+ function animate({time,phase,walking,airborne,dashing,dt}){
+  // Stretch one half of the cycle: a short, stiff step answers a longer one.
+  gaitWeight+=((walking&&!airborne&&!dashing?1:0)-gaitWeight)*(1-Math.exp(-dt*20));
+  const weight=airborne||dashing?0:gaitWeight;
+  const beat=phase+.32*Math.sin(phase),shift=Math.sin(beat+.35);
+  fit.position.x=-center.x*scale+weight*.16*shift;
+  fit.rotation.set(weight*(.035-.055*Math.cos(beat)),weight*.045*shift,weight*-.23*shift);
   for(const side of ['left','right']){
-   const sign=side==='left'?1:-1,step=Math.sin(phase+(sign<0?Math.PI:0)),swing=walking?step*.3:0,bend=walking?Math.max(0,-step)*.47:0;
+   const left=side==='left',sign=left?1:-1,step=Math.sin(beat+(left?0:Math.PI));
+   const swing=weight*step*(left?.36:.23),bend=weight*Math.max(0,-step)*(left?.57:.27);
    const hip=airborne?-sign*.16:-sign*swing,knee=airborne?sign*.42:sign*bend;
-   angle(side+'_hip_pitch',hip);angle(side+'_knee',knee);angle(side+'_ankle',-hip-knee*.8);angle(side+'_hip_roll',walking?Math.sin(phase)*.025:0);
+   angle(side+'_hip_pitch',hip);angle(side+'_knee',knee);angle(side+'_ankle',-hip-knee*.8);angle(side+'_hip_roll',weight*.06*shift);
   }
-  angle('neck_pitch',Math.sin(time*1.7)*.025);angle('head_pitch',Math.sin(time*1.7)*.025);angle('head_yaw',walking?Math.sin(phase)*.035:Math.sin(time*.7)*.11);angle('head_roll',Math.sin(time*1.2)*.025);angle('mouth',walking?.025:Math.max(0,Math.sin(time*.9)-.65)*.45);
+  angle('neck_pitch',Math.sin(time*1.7)*.025+weight*.05*Math.cos(beat));
+  angle('head_pitch',Math.sin(time*1.7)*.025+weight*.035*Math.sin(2*beat));
+  angle('head_yaw',THREE.MathUtils.lerp(Math.sin(time*.7)*.11,.07*shift,weight));
+  angle('head_roll',Math.sin(time*1.2)*.025+weight*.06*shift);
+  angle('mouth',THREE.MathUtils.lerp(Math.max(0,Math.sin(time*.9)-.65)*.45,.025,weight));
   fit.position.y=restY;robot.updateMatrixWorld(true);feetBounds.makeEmpty();for(const sole of soles){partBounds.copy(sole.geometry.boundingBox).applyMatrix4(sole.matrixWorld);feetBounds.union(partBounds)}
   if(!feetBounds.isEmpty())fit.position.y+=robot.position.y-feetBounds.min.y;
  }
